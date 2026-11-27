@@ -1,5 +1,7 @@
 # soup
 
+<img src="assets/wordmark.svg" width="300" alt="soup">
+
 A message safety check for Gno apps.
 
 Before your app (a board, a chat, a comment box) stores a message, ask soup three things:
@@ -15,7 +17,7 @@ soup stores nothing and writes nothing. It is a pure package (`/p/`), so any rea
 | Path | What |
 |---|---|
 | `gno.land/p/g1g4q9qpw3rnz5vrvxn2pdltyd0k99jgj3qg8a6a/soup/v0` | the checks (import this) |
-| `gno.land/r/g1g4q9qpw3rnz5vrvxn2pdltyd0k99jgj3qg8a6a/soup/v0` | a read-only page: version and a free "try it" |
+| `gno.land/r/g1g4q9qpw3rnz5vrvxn2pdltyd0k99jgj3qg8a6a/soup/v1` | a read-only page: version and a free "try it" |
 
 Published on the Onyx test network (`onyx-1`) under this address.
 
@@ -77,7 +79,7 @@ When `Post` rejects a message, the message is **still public**. It is inside the
 The realm page answers without a transaction:
 
 ```
-gnokey query vm/qrender -data "gno.land/r/g1g4q9qpw3rnz5vrvxn2pdltyd0k99jgj3qg8a6a/soup/v0:check/my password is hunter2" -remote <rpc>
+gnokey query vm/qrender -data "gno.land/r/g1g4q9qpw3rnz5vrvxn2pdltyd0k99jgj3qg8a6a/soup/v1:check/my password is hunter2" -remote <rpc>
 ```
 
 In a browser, add `:check/<text>` to the realm page address. The page shows the result, not your text. Nothing is stored. The query still travels to the node you ask.
@@ -94,6 +96,16 @@ In a browser, add `:check/<text>` to the realm page address. The page shows the 
 - Twelve seed words separated only by spaces are not caught. A list with commas or numbers is caught.
 - `Clean` is tuned for Turkish: it knows Turkish city and first-name lists and case suffixes.
 - Everything is deterministic: the same text always gives the same answer.
+
+## Feed the soup
+
+soup gets better with every language and every word list. You can help:
+
+- add the profanity, insult or threat words people use in your language,
+- add the words for "password", "PIN" or "seed phrase" in your language,
+- add flavor examples, or a test case soup got wrong.
+
+Open a pull request. Accepted changes ship in the next version on chain.
 
 ## Tests
 
