@@ -1,0 +1,12 @@
+*.pyc
+__pycache__/
+.env
+.env.*
+*.key
+*.pem
+*.mnemonic
+secrets/
+private/
+*-private*
+*private*.txt
+ADMIN_*
