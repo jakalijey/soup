@@ -1,6 +1,9 @@
 # soup
 
-<img src="assets/wordmark.svg" width="300" alt="soup">
+![soup](assets/banner.png)
+
+**Live page:** https://onyx.testnets.gno.land/r/g1g4q9qpw3rnz5vrvxn2pdltyd0k99jgj3qg8a6a/soup/v1  
+**Demo video (54 s):** [assets/demo.mp4](assets/demo.mp4)
 
 A message safety check for Gno apps.
 
