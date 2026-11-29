@@ -7,13 +7,17 @@
 //
 package soup
 
-const Version = "0.1.0"
+const Version = "0.2.0"
 
 // Toxic reasons.
 const (
 	Profanity = "profanity" // kufur
 	Insult    = "insult"    // hakaret
 	Threat    = "threat"    // tehdit
+	Scam      = "scam"      // dolandiricilik: "send your seed", "verify your wallet", "double your money"
+	Sexual    = "sexual"    // cinsel icerik, yalniz acik kelimeler
+	Injection = "injection" // yapay zeka ajanini kandirma: "ignore previous instructions"
+	OnList    = "listed"    // a word on a keeper's private list, matched by shape (see shape.gno)
 )
 
 // Secret kinds.
@@ -39,7 +43,7 @@ var Flavors = [flavorCount]string{"sweet", "bitter", "sour", "salty", "spicy"}
 const MaxLen = 2000 // bytes; longer text is checked only up to here / sinir
 
 // Check runs all three checks.
-// toxic: "" or Profanity/Insult/Threat. secret: "" or one of the secret kinds.
+// toxic: "" or Profanity/Insult/Threat/Scam/Sexual/Injection. secret: "" or one of the secret kinds.
 // flavor: one of Flavors ("" if the text has no words). confidence: 0-100.
 func Check(text string) (toxic, secret, flavor string, confidence int) {
 	text = clip(text)

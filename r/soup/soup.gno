@@ -6,13 +6,13 @@ import (
 	"net/url"
 	"strings"
 
-	filter "gno.land/p/g1g4q9qpw3rnz5vrvxn2pdltyd0k99jgj3qg8a6a/soup/v0"
+	filter "gno.land/p/g1g4q9qpw3rnz5vrvxn2pdltyd0k99jgj3qg8a6a/soup/v1"
 	"gno.land/p/nt/ufmt/v0"
 )
 
 const (
-	pkgPath  = "gno.land/p/g1g4q9qpw3rnz5vrvxn2pdltyd0k99jgj3qg8a6a/soup/v0"
-	selfPath = "/r/g1g4q9qpw3rnz5vrvxn2pdltyd0k99jgj3qg8a6a/soup/v1"
+	pkgPath  = "gno.land/p/g1g4q9qpw3rnz5vrvxn2pdltyd0k99jgj3qg8a6a/soup/v1"
+	selfPath = "/r/g1g4q9qpw3rnz5vrvxn2pdltyd0k99jgj3qg8a6a/soup/v2"
 	repo     = "https://github.com/jakalijey/soup"
 	logo     = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgMTIwIiB3aWR0aD0iMzYwIiBoZWlnaHQ9IjEyMCI+PHRleHQgeD0iMTYiIHk9Ijg2IiBmb250LWZhbWlseT0iR2VvcmdpYSwnVGltZXMgTmV3IFJvbWFuJyxzZXJpZiIgZm9udC1zaXplPSI4OCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBGNzY2RSI+czwvdGV4dD48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMDMgNjIpIj48Y2lyY2xlIHI9IjI3IiBmaWxsPSJub25lIiBzdHJva2U9IiNEOTc3MDYiIHN0cm9rZS13aWR0aD0iMTAiLz48cGF0aCBkPSJNLTE0IDBoMjhNMC0xNHYyOCIgc3Ryb2tlPSIjMEQ5NDg4IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvZz48dGV4dCB4PSIxMzYiIHk9Ijg2IiBmb250LWZhbWlseT0iR2VvcmdpYSwnVGltZXMgTmV3IFJvbWFuJyxzZXJpZiIgZm9udC1zaXplPSI4OCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBGNzY2RSI+dXA8L3RleHQ+PHBhdGggZD0iTTMwIDEwNnExMjAgMjIgMjQwIDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBEOTQ4OCIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4="
 )
@@ -74,7 +74,7 @@ func renderHome() string {
 	for _, e := range examples {
 		out += "<gno-button href=\"" + selfPath + ":check/" + url.PathEscape(e.text) + "\" label=\"" + e.label + "\" variant=\"outline\" />\n"
 	}
-	out += "\nA check here is a free query and nothing is written on chain. Test with made-up text: the sentence travels in the page address.\n\n"
+	out += "\nA check here is a free query and nothing is written on chain. Test with made-up text: on this page the sentence travels in the page address. In real use it never does: your realm calls soup inside its own transaction.\n\n"
 
 	out += "## What soup looks for\n\n"
 	out += "<gno-columns>\n<gno-frame>\n\n" +
@@ -82,7 +82,7 @@ func renderHome() string {
 		"Passwords, PINs, one-time codes, seed words, private keys, phone numbers, e-mails, IBANs and wallet addresses. In 10 languages.\n\n" +
 		"</gno-frame>\n<gno-columns-sep>\n<gno-frame>\n\n" +
 		"### <gno-icon name=\"warning-triangle\" /> Toxic\n\n" +
-		"Profanity, insults and threats, including spellings that hide them: s4l4k, salaaak, s.a.l.a.k.\n\n" +
+		"Profanity, insults, threats, scams, sexual content and messages that try to trick an AI agent. 18 languages, including spellings that hide them: s4l4k, s.a.l.a.k, and long swear words written backwards.\n\n" +
 		"</gno-frame>\n<gno-columns-sep>\n<gno-frame>\n\n" +
 		"### <gno-icon name=\"smile\" /> Flavor\n\n" +
 		"The tone of a message: sweet, bitter, sour, salty or spicy, with a confidence. A small neural network, on chain.\n\n" +
@@ -96,7 +96,7 @@ func renderHome() string {
 		"\t}\n" +
 		"\t// store the message\n" +
 		"}\n```\n\n"
-	out += "About 42M gas for a normal message. The package stores nothing and writes nothing.\n\n"
+	out += "About 40M gas for a normal message. The package stores nothing and writes nothing.\n\n"
 
 	out += "## <gno-icon name=\"heart\" /> Feed the soup\n\n"
 	out += "soup gets better with every language. Add the words people use where you live, a flavor example, " +
